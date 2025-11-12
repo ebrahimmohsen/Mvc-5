@@ -1,5 +1,5 @@
 ﻿using DemoSession3.BuisnessLogic.DataTransferObjects;
-using DemoSession3.DataAccess.Models;
+using DemoSession3.DataAccess.Models.Departments;
 using System;
 using System.Collections.Generic;
 using System.Linq;

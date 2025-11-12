@@ -1,8 +1,8 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using Session3Demo.Presentation.Models;
+using DemoSession3.Presentation.Models;
 
-namespace Session3Demo.Presentation.Controllers
+namespace DemoSession3.Presentation.Controllers
 {
     public class HomeController : Controller
     {
@@ -28,5 +28,7 @@ namespace Session3Demo.Presentation.Controllers
         {
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
+
+
     }
 }

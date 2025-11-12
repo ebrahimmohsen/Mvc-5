@@ -1,4 +1,4 @@
-namespace Session3Demo.Presentation.Models
+namespace DemoSession3.Presentation.Models
 {
     public class ErrorViewModel
     {

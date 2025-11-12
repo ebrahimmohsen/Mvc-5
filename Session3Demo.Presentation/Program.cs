@@ -1,11 +1,11 @@
 using DemoSession3.DataAccess.Data.Contexts;
-using DemoSession3.DataAccess.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore.SqlServer;
 using DemoSession3.BuisnessLogic.Services;
+using DemoSession3.DataAccess.Repositories.Departments;
 
 namespace Session3Demo.Presentation
 
@@ -32,7 +32,10 @@ namespace Session3Demo.Presentation
 
             builder.Services.AddScoped<IDepartmentServices, DepartmentServices>();
             #endregion
+
             var app = builder.Build();
+
+            #region Configure the HTTP request pipeline.
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
@@ -51,7 +54,8 @@ namespace Session3Demo.Presentation
 
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}");
+                pattern: "{controller=Home}/{action=Index}/{id?}"); 
+            #endregion
 
             app.Run();
         }

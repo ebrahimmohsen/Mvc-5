@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DemoSession3.DataAccess.Models
+namespace DemoSession3.DataAccess.Models.Departments
 {
     public class Department:BaseEntity
     {

@@ -1,6 +1,6 @@
 ﻿using DemoSession3.BuisnessLogic.DataTransferObjects;
 using DemoSession3.BuisnessLogic.Factories;
-using DemoSession3.DataAccess.Repositories;
+using DemoSession3.DataAccess.Repositories.Departments;
 using System;
 using System.Collections.Generic;
 using System.Linq;

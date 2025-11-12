@@ -1,5 +1,6 @@
 ﻿using DemoSession3.DataAccess.Data.Configurations;
-using DemoSession3.DataAccess.Models;
+using DemoSession3.DataAccess.Models.Departments;
+using DemoSession3.DataAccess.Models.Employees;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -19,6 +20,8 @@ namespace DemoSession3.DataAccess.Data.Contexts
         }
 
         public DbSet<Department> Departments { get; set; }
+        public DbSet<Employee> Employees { get; set; }
+
 
         //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         //{
