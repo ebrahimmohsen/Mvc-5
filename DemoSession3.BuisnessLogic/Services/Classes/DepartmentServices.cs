@@ -1,5 +1,6 @@
-﻿using DemoSession3.BuisnessLogic.DataTransferObjects;
+﻿using DemoSession3.BuisnessLogic.DataTransferObjects.Departments;
 using DemoSession3.BuisnessLogic.Factories;
+using DemoSession3.BuisnessLogic.Services.Interfaces;
 using DemoSession3.DataAccess.Repositories.Departments;
 using System;
 using System.Collections.Generic;
@@ -8,7 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 
-namespace DemoSession3.BuisnessLogic.Services
+namespace DemoSession3.BuisnessLogic.Services.Classes
 {
     public class DepartmentServices : IDepartmentServices
     {

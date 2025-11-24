@@ -18,7 +18,12 @@ namespace DemoSession3.DataAccess.Data.Configurations
             builder.Property(D => D.Id);
             builder.Property(D => D.Name).HasColumnType("varchar(20)");
             builder.Property(D => D.Code).HasColumnType("varchar(20)");
-           base.Configure(builder);
+
+            builder.HasMany(D => D.Employees)
+                   .WithOne(E => E.Department)
+                   .HasForeignKey(E => E.DepartmentId)
+                   .OnDelete(DeleteBehavior.SetNull);
+            base.Configure(builder);
         }
     }
 }

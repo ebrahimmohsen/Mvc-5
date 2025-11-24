@@ -1,5 +1,6 @@
 ﻿using DemoSession3.BuisnessLogic.DataTransferObjects;
-using DemoSession3.BuisnessLogic.Services;
+using DemoSession3.BuisnessLogic.DataTransferObjects.Departments;
+using DemoSession3.BuisnessLogic.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Session3Demo.Presentation.ViewModels.Deoartments;
@@ -19,10 +20,14 @@ namespace DemoSession3.Presentation.Controllers
         {
             _departmentServices = departmentServices;
             _logger = logger;
-            this._env = env;
+            _env = env;
         }
+        //Action=> master action
+        //Get:baseUrl/Departments/Index
         public IActionResult Index()
         {
+            ViewData["Message"] = new DepartmentDto() { Name = "Hello from viewData" };
+            ViewBag.Message =new DepartmentDto() { Name = "Hello from ViewBag" };
             var departments = _departmentServices.GetAllDepartments();
             return View(departments);
         }
@@ -37,27 +42,34 @@ namespace DemoSession3.Presentation.Controllers
         }
 
         [HttpPost]
-        public IActionResult Create(CreatedDepartmentDto departmentDto)
+        public IActionResult Create(DepartmentViewModel departmentVM)
         {
             //server side validation
             if (!ModelState.IsValid)
             {
-                return View(departmentDto);
+                return View(departmentVM);
             }
             var message = string.Empty;
             try
             {
+                var departmentDto = new CreatedDepartmentDto()
+                {
+                    Code = departmentVM.Code,
+                    Name = departmentVM.Name,
+                    Description = departmentVM.Description,
+                    DateofCreation = departmentVM.DateofCreation
+                };
                 var result = _departmentServices.AddDepartment(departmentDto);
                 if (result > 0)
-                {
-                    return RedirectToAction(nameof(Index));
-                }
+                    message = "Department Created Successfully";
+
                 else
-                {
-                    message = "Department Cannot be Created";
-                    ModelState.AddModelError(string.Empty, message);
-                    return View(departmentDto);
-                }
+
+                    message = "Department can't be created now,try again later:(";
+
+                TempData["Message"] = message;
+                return RedirectToAction(nameof(Index));
+
             }
             catch (Exception ex)
             {
@@ -66,7 +78,7 @@ namespace DemoSession3.Presentation.Controllers
                 if (_env.IsDevelopment())
                 {
                     message = ex.Message;
-                    return View(departmentDto);
+                    return View(departmentVM);
                 }
                 else
                 {
@@ -120,7 +132,9 @@ namespace DemoSession3.Presentation.Controllers
 
             });
         }
+        
         [HttpPost]
+        //[ValidateAntiForgeryToken] //Action Filter
         public IActionResult Edit([FromRoute] int id, DepartmentViewModel departmentVM)
         {
             if (!ModelState.IsValid)

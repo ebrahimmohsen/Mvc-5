@@ -38,7 +38,7 @@ namespace DemoSession3.DataAccess.Data.Migrations
                     table.PrimaryKey("PK_Employees", x => x.Id);
                 });
         }
-
+           
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {

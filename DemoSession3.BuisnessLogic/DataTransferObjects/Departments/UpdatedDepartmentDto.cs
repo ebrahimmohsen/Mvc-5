@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DemoSession3.BuisnessLogic.DataTransferObjects
+namespace DemoSession3.BuisnessLogic.DataTransferObjects.Departments
 {
     public class UpdatedDepartmentDto
     {

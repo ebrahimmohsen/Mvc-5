@@ -1,6 +1,6 @@
-﻿using DemoSession3.BuisnessLogic.DataTransferObjects;
+﻿using DemoSession3.BuisnessLogic.DataTransferObjects.Departments;
 
-namespace DemoSession3.BuisnessLogic.Services
+namespace DemoSession3.BuisnessLogic.Services.Interfaces
 {
     public interface IDepartmentServices
     {

@@ -1,4 +1,4 @@
-﻿using DemoSession3.BuisnessLogic.DataTransferObjects;
+﻿using DemoSession3.BuisnessLogic.DataTransferObjects.Departments;
 using DemoSession3.DataAccess.Models.Departments;
 using System;
 using System.Collections.Generic;
